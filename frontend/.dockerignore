@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+npm-debug.log*
+.env
+tests
+Dockerfile
+.dockerignore
+.env.*
+**/.env*
+*.dump*
+*.log
+*.tsbuildinfo
+mcp_guide*.txt

@@ -1,0 +1,60 @@
+# 설치별 비밀 설정 및 사용자 데이터는 저장소에 두지 않음
+.env
+.env.*
+!/.env.example
+!/deploy/.env.prod.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.bak
+*.backup
+*.sql
+*.sqlite*
+*.pgpass
+*.tar
+*.tar.gz
+*.zip
+*.dump
+*.dump.partial
+/backend/mcp_guide*.txt
+# 배포 이미지 tar (대용량 — 제외)
+deploy/images/
+
+
+# 빌드/의존성 (재생성 가능)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+
+# 기타
+*.log
+*.tsbuildinfo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+coverage/
+playwright-report/
+test-results/
+.vercel/
+.omx/
+.codex/
+.release/
+.idea/
+.vscode/
+/frontend/20.9.0
+
+# 로컬 설계 기록과 에이전트 설정은 공개본에서 제외
+/CLAUDE.md
+/DESIGN.md
+/guide/platform/
+AGENTS.md
+.DS_Store
+Thumbs.db

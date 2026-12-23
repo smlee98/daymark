@@ -1,0 +1,142 @@
+/* Radix uses a table-sized inner box. In application panes a long row must
+   wrap inside the viewport, not enlarge it (or its parent grid track). */
+:is(.wm-page-scroll, .wm-panel-scroll, .wm-collection) {
+  min-width: 0;
+  min-height: 0;
+}
+:is(.wm-page-scroll, .wm-panel-scroll, .wm-collection) > [data-slot="scroll-area-viewport"] > div {
+  display: flex !important;
+  flex-direction: column;
+  min-height: 100%;
+}
+.wm-page-scroll { margin-inline: calc(-1 * var(--gutter)); }
+.wm-page-flow {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-width: 0;
+  padding-inline: var(--gutter);
+}
+.wm-space-tools { grid-template-columns: minmax(0, 1fr); align-content: start; }
+.wm-space-tools .wm-collection > [data-slot="scroll-area-viewport"] {
+  min-height: 14rem;
+  max-height: 55dvh;
+}
+.wm-space-tools .wm-collection > [data-slot="scroll-area-viewport"] > div { min-height: inherit; }
+.wm-panel-scroll > [data-slot="scroll-area-viewport"] > div { gap: .5rem; }
+.wm-panel-scroll > [data-slot="scroll-area-viewport"] > div > * { flex-shrink: 0; }
+.wm-panel-scroll > [data-slot="scroll-area-viewport"] { max-height: 55dvh; }
+
+@media (width >= 48rem) {
+  .wm-page.wm-content {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    height: calc(100dvh - var(--bar-height));
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .wm-page.wm-content::before {
+    flex: none;
+    height: 1rem;
+    margin-bottom: 1rem;
+  }
+  .wm-page-scroll { flex: 1; }
+  .wm-page-flow > .wm-work-view > section:has(> [data-slot="empty"]) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .wm-work-view > section > [data-slot="empty"] { flex: 1 0 auto; }
+  .wm-work-view > section:has(> [data-slot="empty"]) { margin-bottom: 0; }
+}
+
+/* Short or narrow windows retain a single page flow so that there is always
+   room for the agenda's weekday strip, including at high browser zoom. */
+@media (width >= 64rem) and (height >= 40rem) {
+  /* Lists and board lanes scroll under their own filters. The combined
+     “전체 업무” tab remains one continuous surface. */
+  .wm-page-flow:has(> .wm-work-view .wm-collection),
+  .wm-page-flow:has(> .wm-home[data-overview]) {
+    flex: 1 1 0%;
+    min-height: 0;
+  }
+  .wm-page-scroll > [data-slot="scroll-area-viewport"] > div:has(.wm-home[data-overview], .wm-work-view .wm-collection) { height: 100%; }
+  .wm-work-view:has(.wm-collection) { min-height: 0; }
+  .wm-work-view > section:has(> .wm-collection, > .wm-board) {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+  }
+  .wm-work-view .wm-collection {
+    flex: 1 1 0;
+    min-height: 10rem;
+  }
+  .wm-work-view .wm-collection > [data-slot="scroll-area-viewport"] > div { padding: 2px .75rem .25rem 2px; }
+  .wm-space-tools { grid-template-rows: minmax(0, 1fr); }
+  .wm-space-tools:has(> section + section) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .wm-space-tools > section + section { border-left: 1px solid var(--line); padding-left: 1.5rem; }
+  .wm-space-tools .wm-collection > [data-slot="scroll-area-viewport"] { min-height: 0; max-height: none; }
+  .wm-space-tools .wm-collection > [data-slot="scroll-area-viewport"] > div { min-height: 100%; }
+  .wm-work-view .wm-board {
+    flex: 1;
+    min-height: 12rem;
+    align-items: stretch;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .wm-work-view .wm-board:has(> section:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wm-home[data-overview] {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  .wm-home[data-overview] .wm-home-panel,
+  .wm-home[data-overview] .wm-home-panel > div {
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .wm-home-columns {
+    height: 100%;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--gutter);
+  }
+  .wm-home-columns > section { min-height: 0; }
+  .wm-home-columns > section:first-child {
+    display: flex;
+    flex-direction: column;
+  }
+  .wm-home-columns > section:last-child {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding: 0 0 0 var(--gutter);
+  }
+  .wm-highlights, .wm-agenda {
+    height: 100%;
+    min-height: 0;
+    gap: .75rem;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+  .wm-agenda { grid-template-rows: minmax(0, 1fr); }
+  .wm-agenda:has(> section:nth-child(2)) { grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); }
+  .wm-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: .5rem;
+    padding-top: .625rem;
+  }
+  .wm-panel:first-child { padding-top: 0; }
+  .wm-panel > :not(.wm-panel-scroll) { flex: none; }
+  .wm-panel-scroll { flex: 1; }
+  .wm-panel-scroll > [data-slot="scroll-area-viewport"] {
+    max-height: none;
+    overscroll-behavior-y: contain;
+  }
+  .wm-panel-scroll > [data-slot="scroll-area-viewport"] > div { padding: 0 .75rem .25rem 2px; }
+}

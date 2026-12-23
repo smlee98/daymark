@@ -1,0 +1,4 @@
+// Only in an isolated build copy: place at app/admin/users/[id]/layout.tsx before next build.
+// This prerenders a test URL without starting a server. Never deploy the fixture build.
+export function generateStaticParams(){return [{id:"offline-user"}]}
+export default function Layout({children}:{children:React.ReactNode}){return children}

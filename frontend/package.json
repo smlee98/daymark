@@ -1,0 +1,45 @@
+{
+  "name": "daymark-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "test:architecture": "node tests/architecture.cjs",
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "eslint app components features hooks lib providers"
+  },
+  "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "5.3.1",
+    "@tanstack/react-query": "5.90.21",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "cmdk": "1.1.1",
+    "cn": "0.5.2",
+    "date-fns": "4.4.0",
+    "lucide-react": "^1.94.0",
+    "next": "16.5.3",
+    "pretendard": "1.3.9",
+    "radix-ui": "^1.9.1",
+    "react": "19.3.1",
+    "react-day-picker": "10.0.3",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tw-animate-css": "^1.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "postcss": "8.5.35",
+    "shadcn": "4.24.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.6.0"
+  }
+}
